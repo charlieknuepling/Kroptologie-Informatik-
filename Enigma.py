@@ -47,42 +47,36 @@ while True:
 
     message.append(letter)
 
-    # Step the rotors before processing this letter.
+ 
     posA = (posA + 1) % 26
     if posA == 0:
         posB = (posB + 1) % 26
         if posB == 0:
             posC = (posC + 1) % 26
 
-    # Forward through rotor A
+
     index = (alphabet.index(letter) + posA) % 26
     letter = ListA[index]
     letter = alphabet[(alphabet.index(letter) - posA) % 26]
 
-    # Forward through rotor B
     index = (alphabet.index(letter) + posB) % 26
     letter = ListB[index]
     letter = alphabet[(alphabet.index(letter) - posB) % 26]
 
-    # Forward through rotor C
     index = (alphabet.index(letter) + posC) % 26
     letter = ListC[index]
     letter = alphabet[(alphabet.index(letter) - posC) % 26]
 
-    # Reflector
     letter = Reflector[alphabet.index(letter)]
 
-    # Backward through rotor C
     index = (alphabet.index(letter) + posC) % 26
     letter = alphabet[ListC.index(alphabet[index])]
     letter = alphabet[(alphabet.index(letter) - posC) % 26]
 
-    # Backward through rotor B
     index = (alphabet.index(letter) + posB) % 26
     letter = alphabet[ListB.index(alphabet[index])]
     letter = alphabet[(alphabet.index(letter) - posB) % 26]
 
-    # Backward through rotor A
     index = (alphabet.index(letter) + posA) % 26
     letter = alphabet[ListA.index(alphabet[index])]
     letter = alphabet[(alphabet.index(letter) - posA) % 26]
